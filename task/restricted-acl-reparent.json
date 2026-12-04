@@ -1,0 +1,48 @@
+{
+  "objects": [
+    [
+      "root",
+      1
+    ],
+    [
+      "child",
+      2
+    ]
+  ],
+  "acl": [
+    [
+      "root",
+      "Deny",
+      "G",
+      2,
+      "inherit"
+    ],
+    [
+      "child",
+      "Allow",
+      "U",
+      3,
+      "explicit"
+    ]
+  ],
+  "token": {
+    "groups": [
+      "G"
+    ],
+    "denyOnly": [
+      "G"
+    ],
+    "restricted": [
+      "R"
+    ],
+    "integrity": "low"
+  },
+  "events": [
+    [
+      "reparent",
+      "child",
+      "root",
+      4
+    ]
+  ]
+}
