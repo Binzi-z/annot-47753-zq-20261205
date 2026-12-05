@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "totalCases": 1044,
+  "checks": [
+    {
+      "name": "pillar-deny-only",
+      "cases": 60,
+      "passed": 60,
+      "ok": true,
+      "detail": "枚举 60 个令牌模式×ACE序列×IO 组合，生产器与独立 Oracle 逐位一致且 deny-only 不变量成立"
+    },
+    {
+      "name": "pillar-parent-deny-vs-child-allow",
+      "cases": 528,
+      "passed": 528,
+      "ok": true,
+      "detail": "8 种树状态 × 63 个非空掩码 + Write/Delete 关键断言（共 8 状态），父拒绝/子显式允许的顺序首决与继承来源均经 Oracle 复核"
+    },
+    {
+      "name": "pillar-reparent-old-generation",
+      "cases": 40,
+      "passed": 40,
+      "ok": true,
+      "detail": "2 种完整性令牌 × 3 种掩码 × 旧/新两个世代快照；验证重挂改变父链与世代号，旧世代裁定保留 P 拒绝来源"
+    },
+    {
+      "name": "pillar-low-integrity-write",
+      "cases": 400,
+      "passed": 400,
+      "ok": true,
+      "detail": "2×5×5×4=200 组 IL/策略/位组合全枚举；写位仅在 NoWriteUp 且令牌 IL\u003c对象 IL 时被门槛拒绝，读位不受影响"
+    },
+    {
+      "name": "task-fixture-restricted-acl-reparent",
+      "cases": 2,
+      "passed": 2,
+      "ok": true,
+      "detail": "加载 restricted-acl-reparent.json：重挂前/后双状态与 Oracle 一致；Low 写被 IL 拒、Read 受受限集交集阻断、deny-only G 命中 root 拒绝、重挂后继承链成立"
+    },
+    {
+      "name": "canonical-reconcile-enumeration-ledger",
+      "cases": 14,
+      "passed": 14,
+      "ok": true,
+      "detail": "端到端：4 误放、1465 个充分组合、最小成本 4、9 个同成本解、推荐集回验全消除"
+    }
+  ]
+}

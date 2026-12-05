@@ -1,0 +1,399 @@
+{
+  "after": {
+    "requestId": "FX-REQ",
+    "target": "child",
+    "seq": 4,
+    "targetGen": 2,
+    "requestedMask": 3,
+    "normalGrantMask": 3,
+    "restrictedGrantMask": 0,
+    "dualPass": true,
+    "allowedMask": 0,
+    "fullAllow": false,
+    "bits": [
+      {
+        "bit": 1,
+        "bitName": "Read",
+        "normal": {
+          "verdict": 1,
+          "decider": {
+            "stage": "normal",
+            "ace": {
+              "id": "fx-acl-1",
+              "type": 0,
+              "trustee": "U",
+              "mask": 3,
+              "flags": 0,
+              "order": 0
+            },
+            "source": {
+              "objectId": "child",
+              "objectGen": 2,
+              "aceId": "fx-acl-1",
+              "inherited": false,
+              "depth": 0
+            },
+            "matchKind": "allow"
+          }
+        },
+        "restricted": {
+          "verdict": 0
+        },
+        "final": 0,
+        "firstDecider": {
+          "stage": "normal",
+          "ace": {
+            "id": "fx-acl-1",
+            "type": 0,
+            "trustee": "U",
+            "mask": 3,
+            "flags": 0,
+            "order": 0
+          },
+          "source": {
+            "objectId": "child",
+            "objectGen": 2,
+            "aceId": "fx-acl-1",
+            "inherited": false,
+            "depth": 0
+          },
+          "matchKind": "allow"
+        },
+        "integrityHit": false,
+        "reasons": [
+          "常规集允许但受限 SID 集未授予该位（双重检查交集为空）"
+        ]
+      },
+      {
+        "bit": 2,
+        "bitName": "Write",
+        "normal": {
+          "verdict": 1,
+          "decider": {
+            "stage": "normal",
+            "ace": {
+              "id": "fx-acl-1",
+              "type": 0,
+              "trustee": "U",
+              "mask": 3,
+              "flags": 0,
+              "order": 0
+            },
+            "source": {
+              "objectId": "child",
+              "objectGen": 2,
+              "aceId": "fx-acl-1",
+              "inherited": false,
+              "depth": 0
+            },
+            "matchKind": "allow"
+          }
+        },
+        "restricted": {
+          "verdict": 0
+        },
+        "integrity": {
+          "checked": true,
+          "passed": false,
+          "tokenIl": 1,
+          "objectIl": 2,
+          "noWriteUp": true,
+          "bit": 2,
+          "source": {
+            "objectId": "child",
+            "objectGen": 2,
+            "aceId": "",
+            "inherited": false,
+            "depth": 0
+          },
+          "reason": "NoWriteUp: token IL Low \u003c object label Medium，写位 Write 被完整性门槛拒绝"
+        },
+        "final": 2,
+        "firstDecider": {
+          "stage": "normal",
+          "ace": {
+            "id": "fx-acl-1",
+            "type": 0,
+            "trustee": "U",
+            "mask": 3,
+            "flags": 0,
+            "order": 0
+          },
+          "source": {
+            "objectId": "child",
+            "objectGen": 2,
+            "aceId": "fx-acl-1",
+            "inherited": false,
+            "depth": 0
+          },
+          "matchKind": "allow"
+        },
+        "deciding": {
+          "stage": "integrity",
+          "source": {
+            "objectId": "child",
+            "objectGen": 2,
+            "aceId": "",
+            "inherited": false,
+            "depth": 0
+          },
+          "matchKind": "il-gate"
+        },
+        "integrityHit": true,
+        "reasons": [
+          "常规集允许但受限 SID 集未授予该位（双重检查交集为空）",
+          "NoWriteUp: token IL Low \u003c object label Medium，写位 Write 被完整性门槛拒绝"
+        ]
+      }
+    ],
+    "sequence": [
+      {
+        "ace": {
+          "id": "fx-acl-1",
+          "type": 0,
+          "trustee": "U",
+          "mask": 3,
+          "flags": 0,
+          "order": 0
+        },
+        "source": {
+          "objectId": "child",
+          "objectGen": 2,
+          "aceId": "fx-acl-1",
+          "inherited": false,
+          "depth": 0
+        },
+        "included": true,
+        "matchAllow": true,
+        "matchDeny": false,
+        "rMatchAllow": false,
+        "rMatchDeny": false,
+        "coveredBits": [
+          1,
+          2
+        ],
+        "decidedBits": [
+          1,
+          2
+        ]
+      },
+      {
+        "ace": {
+          "id": "fx-acl-0",
+          "type": 1,
+          "trustee": "G",
+          "mask": 2,
+          "flags": 3,
+          "order": 0
+        },
+        "source": {
+          "objectId": "root",
+          "objectGen": 1,
+          "aceId": "fx-acl-0",
+          "inherited": true,
+          "depth": 1
+        },
+        "included": true,
+        "matchAllow": false,
+        "matchDeny": true,
+        "rMatchAllow": false,
+        "rMatchDeny": false,
+        "coveredBits": [
+          2
+        ]
+      }
+    ]
+  },
+  "before": {
+    "requestId": "FX-REQ",
+    "target": "child",
+    "seq": 0,
+    "targetGen": 1,
+    "requestedMask": 3,
+    "normalGrantMask": 3,
+    "restrictedGrantMask": 0,
+    "dualPass": true,
+    "allowedMask": 0,
+    "fullAllow": false,
+    "bits": [
+      {
+        "bit": 1,
+        "bitName": "Read",
+        "normal": {
+          "verdict": 1,
+          "decider": {
+            "stage": "normal",
+            "ace": {
+              "id": "fx-acl-1",
+              "type": 0,
+              "trustee": "U",
+              "mask": 3,
+              "flags": 0,
+              "order": 0
+            },
+            "source": {
+              "objectId": "child",
+              "objectGen": 1,
+              "aceId": "fx-acl-1",
+              "inherited": false,
+              "depth": 0
+            },
+            "matchKind": "allow"
+          }
+        },
+        "restricted": {
+          "verdict": 0
+        },
+        "final": 0,
+        "firstDecider": {
+          "stage": "normal",
+          "ace": {
+            "id": "fx-acl-1",
+            "type": 0,
+            "trustee": "U",
+            "mask": 3,
+            "flags": 0,
+            "order": 0
+          },
+          "source": {
+            "objectId": "child",
+            "objectGen": 1,
+            "aceId": "fx-acl-1",
+            "inherited": false,
+            "depth": 0
+          },
+          "matchKind": "allow"
+        },
+        "integrityHit": false,
+        "reasons": [
+          "常规集允许但受限 SID 集未授予该位（双重检查交集为空）"
+        ]
+      },
+      {
+        "bit": 2,
+        "bitName": "Write",
+        "normal": {
+          "verdict": 1,
+          "decider": {
+            "stage": "normal",
+            "ace": {
+              "id": "fx-acl-1",
+              "type": 0,
+              "trustee": "U",
+              "mask": 3,
+              "flags": 0,
+              "order": 0
+            },
+            "source": {
+              "objectId": "child",
+              "objectGen": 1,
+              "aceId": "fx-acl-1",
+              "inherited": false,
+              "depth": 0
+            },
+            "matchKind": "allow"
+          }
+        },
+        "restricted": {
+          "verdict": 0
+        },
+        "integrity": {
+          "checked": true,
+          "passed": false,
+          "tokenIl": 1,
+          "objectIl": 2,
+          "noWriteUp": true,
+          "bit": 2,
+          "source": {
+            "objectId": "child",
+            "objectGen": 1,
+            "aceId": "",
+            "inherited": false,
+            "depth": 0
+          },
+          "reason": "NoWriteUp: token IL Low \u003c object label Medium，写位 Write 被完整性门槛拒绝"
+        },
+        "final": 2,
+        "firstDecider": {
+          "stage": "normal",
+          "ace": {
+            "id": "fx-acl-1",
+            "type": 0,
+            "trustee": "U",
+            "mask": 3,
+            "flags": 0,
+            "order": 0
+          },
+          "source": {
+            "objectId": "child",
+            "objectGen": 1,
+            "aceId": "fx-acl-1",
+            "inherited": false,
+            "depth": 0
+          },
+          "matchKind": "allow"
+        },
+        "deciding": {
+          "stage": "integrity",
+          "source": {
+            "objectId": "child",
+            "objectGen": 1,
+            "aceId": "",
+            "inherited": false,
+            "depth": 0
+          },
+          "matchKind": "il-gate"
+        },
+        "integrityHit": true,
+        "reasons": [
+          "常规集允许但受限 SID 集未授予该位（双重检查交集为空）",
+          "NoWriteUp: token IL Low \u003c object label Medium，写位 Write 被完整性门槛拒绝"
+        ]
+      }
+    ],
+    "sequence": [
+      {
+        "ace": {
+          "id": "fx-acl-1",
+          "type": 0,
+          "trustee": "U",
+          "mask": 3,
+          "flags": 0,
+          "order": 0
+        },
+        "source": {
+          "objectId": "child",
+          "objectGen": 1,
+          "aceId": "fx-acl-1",
+          "inherited": false,
+          "depth": 0
+        },
+        "included": true,
+        "matchAllow": true,
+        "matchDeny": false,
+        "rMatchAllow": false,
+        "rMatchDeny": false,
+        "coveredBits": [
+          1,
+          2
+        ],
+        "decidedBits": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "fixturePath": "task\\restricted-acl-reparent.json",
+  "token": {
+    "user": "U",
+    "groups": null,
+    "denyOnly": [
+      "G"
+    ],
+    "restricted": [
+      "R"
+    ],
+    "integrity": 1
+  }
+}
